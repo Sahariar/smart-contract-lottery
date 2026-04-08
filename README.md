@@ -64,3 +64,12 @@ $ forge --help
 $ anvil --help
 $ cast --help
 ```
+
+## Tests
+
+1.Write deploy Scripts
+---1. Note, These will not work on zkSync
+2.Write Tests
+---1.Local Chain
+---2.Forked Testnet
+---3.Forked Mainnet
