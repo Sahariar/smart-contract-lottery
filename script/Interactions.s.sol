@@ -88,3 +88,37 @@ contract FundSubscription is Script, CodeConstants {
         fundSubscriptionUsingConfig();
     }
 }
+
+contract AddConsumer is Script, CodeConstants {
+    function addConsumerUsingConfig(address mostRecentlyDeployed) public {
+        HelperConfig helperConfig = new HelperConfig();
+        uint256 subscriptionId = helperConfig.getConfig().subscriptionId;
+        address vrfCoordinator = helperConfig.getConfig().vrfCoordinator;
+        addConsumer(mostRecentlyDeployed, subscriptionId, vrfCoordinator);
+    }
+
+    function addConsumer(
+        address contactToAddToVrf,
+        uint256 subscriptionId,
+        address vrfCoordinator
+    ) public {
+        console2.log("Adding consumer contract: ", contactToAddToVrf);
+        console2.log("Using vrfCoordinator: ", vrfCoordinator);
+        console2.log("On ChainID: ", block.chainid);
+        vm.startBroadcast();
+        VRFCoordinatorV2_5Mock(vrfCoordinator).addConsumer(
+            subscriptionId,
+            contactToAddToVrf
+        );
+        vm.stopBroadcast();
+        console2.log("Consumer added:", contactToAddToVrf);
+    }
+
+    function run() public {
+        address mostRecentlyDeployed = DevOpsTools.get_most_recent_deployment(
+            "Raffle",
+            block.chainid
+        );
+        addConsumerUsingConfig(mostRecentlyDeployed);
+    }
+}
